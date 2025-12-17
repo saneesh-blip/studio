@@ -27,17 +27,6 @@ export default function Home() {
     <div className="flex flex-col gap-8 md:gap-12">
       <div className="container mx-auto px-4 space-y-12 my-8">
         <section>
-          <h2 className="text-2xl font-bold font-headline mb-6">
-            Upcoming Shows
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {upcomingEvents.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
-          </div>
-        </section>
-
-        <section>
           <Tabs defaultValue="trending">
             <TabsList className="grid w-full grid-cols-2 md:w-1/3">
               <TabsTrigger value="trending">Trending Now</TabsTrigger>
@@ -58,6 +47,17 @@ export default function Home() {
               </div>
             </TabsContent>
           </Tabs>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold font-headline mb-6">
+            Upcoming Shows
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {upcomingEvents.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
+          </div>
         </section>
       </div>
     </div>
