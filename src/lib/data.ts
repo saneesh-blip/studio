@@ -3,7 +3,7 @@ import { PlaceHolderImages } from './placeholder-images';
 export type Event = {
   id: string;
   name: string;
-  category: 'Stage Shows' | 'Movies' | 'Sports' | 'Art & Culture';
+  category: 'Stage Shows' | 'Movies' | 'Sports' | 'Art & Culture' | 'Government Event' | 'Public Event' | 'Other Events';
   venue: string;
   city: string;
   posterUrl: string;
@@ -85,6 +85,30 @@ export const events: Event[] = [
     organizer: { name: 'The Art Gallery', contact: 'info@theartgallery.com' },
     distance: 3.0,
   },
+   {
+    id: '5',
+    name: 'City Council Meeting',
+    category: 'Government Event',
+    venue: 'City Hall',
+    city: 'Metropolis',
+    posterUrl: getImage('event-poster-5'),
+    description: 'Join the city council for a public meeting to discuss local initiatives.',
+    dateTime: new Date('2024-11-01T18:00:00'),
+    organizer: { name: 'City of Metropolis', contact: 'clerk@metropolis.gov' },
+    distance: 1.5,
+  },
+  {
+    id: '6',
+    name: 'Annual Park Cleanup',
+    category: 'Public Event',
+    venue: 'Central Park',
+    city: 'Metropolis',
+    posterUrl: getImage('event-poster-6'),
+    description: 'Volunteer to help keep our city green! A community event for all ages.',
+    dateTime: new Date('2024-11-10T09:00:00'),
+    organizer: { name: 'Friends of the Park', contact: 'volunteer@friendspark.org' },
+    distance: 2.0,
+  },
 ];
 
 export const videos: Video[] = [
@@ -103,6 +127,7 @@ export const eventCategories = [
   { name: 'Movies', distance: '5.1km', icon: 'Clapperboard' },
   { name: 'Sports', distance: '12.3km', icon: 'Trophy' },
   { name: 'Art & Culture', distance: '3.0km', icon: 'Palette' },
-  { name: 'Concerts', distance: '4.8km', icon: 'Music' },
-  { name: 'Comedy', distance: '6.2km', icon: 'Laugh' },
+  { name: 'Government Event', distance: '1.5km', icon: 'Landmark' },
+  { name: 'Public Event', distance: '2.0km', icon: 'Users' },
+  { name: 'Other Events', distance: 'N/A', icon: 'MoreHorizontal' },
 ];

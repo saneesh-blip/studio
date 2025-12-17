@@ -1,22 +1,36 @@
 "use client";
 
 import * as React from 'react';
+import Link from 'next/link';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
-import { eventCategories } from "@/lib/data";
-import { Drama, Clapperboard, Trophy, Palette, Music, Laugh, Icon } from 'lucide-react';
+import { Input } from "@/components/ui/input";
+import { Button } from '@/components/ui/button';
+import { eventCategories, events } from "@/lib/data";
+import { Drama, Clapperboard, Trophy, Palette, Landmark, Users, MoreHorizontal, Icon } from 'lucide-react';
+import type { Event } from '@/lib/data';
 
 const iconMap: { [key: string]: Icon } = {
   Drama,
   Clapperboard,
   Trophy,
   Palette,
-  Music,
-  Laugh,
+  Landmark,
+  Users,
+  MoreHorizontal,
 };
 
 export default function DiscoverPage() {
+  const [dateFilter, setDateFilter] = React.useState('');
+  const [timeFilter, setTimeFilter] = React.useState('');
+
+  const getCategoryCount = (categoryName: string) => {
+    if (categoryName === 'Other Events') {
+      const allCategorizedEvents = new Set(events.map(e => e.id));
+      return events.length - allCategorizedEvents.size;
+    }
+    return events.filter(event => event.category === categoryName).length;
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       <header className="mb-8">
@@ -25,25 +39,52 @@ export default function DiscoverPage() {
           Find and follow categories to personalize your event feed.
         </p>
       </header>
+
+      <div className="mb-8 p-4 border rounded-lg bg-card">
+        <h3 className="text-lg font-semibold mb-4">Filter by Date and Time</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Input 
+            type="date" 
+            value={dateFilter} 
+            onChange={(e) => setDateFilter(e.target.value)}
+            placeholder="Select date"
+          />
+          <Input 
+            type="time" 
+            value={timeFilter}
+            onChange={(e) => setTimeFilter(e.target.value)}
+            placeholder="Select time"
+          />
+          <Button onClick={() => { setDateFilter(''); setTimeFilter(''); }}>Clear Filters</Button>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {eventCategories.map((category) => {
           const LucideIcon = iconMap[category.icon];
+          const eventCount = getCategoryCount(category.name);
+          const categorySlug = category.name.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+          
           return (
-            <Card key={category.name} className="flex flex-col justify-between">
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <div className="flex items-center gap-4">
-                  {LucideIcon && <LucideIcon className="h-8 w-8 text-primary" />}
-                  <CardTitle className="text-xl">{category.name}</CardTitle>
-                </div>
-                <p className="text-sm text-muted-foreground">{category.distance}</p>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center space-x-2">
-                  <Switch id={`follow-${category.name}`} />
-                  <Label htmlFor={`follow-${category.name}`}>Follow</Label>
-                </div>
-              </CardContent>
-            </Card>
+            <Link href={`/discover/${categorySlug}?date=${dateFilter}&time=${timeFilter}`} key={category.name}>
+              <Card className="flex flex-col justify-between h-full hover:bg-accent/50 transition-colors">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <div className="flex items-center gap-4">
+                    {LucideIcon && <LucideIcon className="h-8 w-8 text-primary" />}
+                    <CardTitle className="text-xl">{category.name}</CardTitle>
+                  </div>
+                   <p className="text-sm text-muted-foreground">{category.distance}</p>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center space-x-2">
+                    <div className="bg-primary text-primary-foreground rounded-full h-8 w-8 flex items-center justify-center font-bold">
+                        {eventCount}
+                    </div>
+                    <span className="text-muted-foreground">Events</span>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           );
         })}
       </div>
