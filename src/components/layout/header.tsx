@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -31,7 +32,7 @@ export default function Header() {
               <Link href="/discover">Explore</Link>
             </Button>
             <Button variant="ghost" asChild>
-              <Link href="/organizer">Organizer Panel</Link>
+              <Link href="/organizer">For Organizers</Link>
             </Button>
             <Button asChild>
               <Link href="/login">Sign In</Link>
