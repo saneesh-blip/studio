@@ -5,6 +5,8 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
 } from '@/components/ui/carousel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { EventCard } from '@/components/event-card';
@@ -27,7 +29,7 @@ export default function Home() {
               <TabsTrigger value="following">From Following</TabsTrigger>
             </TabsList>
             <TabsContent value="upcoming">
-              <div className="pt-4">
+              <div className="pt-4 relative">
                 <Carousel
                   opts={{
                     align: 'start',
@@ -47,11 +49,13 @@ export default function Home() {
                       </CarouselItem>
                     ))}
                   </CarouselContent>
+                  <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
                 </Carousel>
               </div>
             </TabsContent>
             <TabsContent value="trending">
-              <div className="pt-4">
+              <div className="pt-4 relative">
                 <Carousel
                   opts={{
                     align: 'start',
@@ -71,11 +75,13 @@ export default function Home() {
                       </CarouselItem>
                     ))}
                   </CarouselContent>
+                  <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
                 </Carousel>
               </div>
             </TabsContent>
             <TabsContent value="following">
-              <div className="pt-4">
+              <div className="pt-4 relative">
                 <Carousel
                   opts={{
                     align: 'start',
@@ -95,6 +101,8 @@ export default function Home() {
                       </CarouselItem>
                     ))}
                   </CarouselContent>
+                   <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
+                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
                 </Carousel>
               </div>
             </TabsContent>
