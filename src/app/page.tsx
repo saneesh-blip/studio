@@ -1,3 +1,6 @@
+"use client";
+
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -16,6 +19,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Compass } from 'lucide-react';
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState('upcoming');
+
   const upcomingEvents = events.slice(0, 4);
   const trendingVideos = videos.filter((v) => v.isTrending);
   const followingVideos = videos.filter((v) => v.isFromFollowing);
@@ -27,11 +32,19 @@ export default function Home() {
     <div className="flex flex-col gap-8 md:gap-12">
       <div className="container mx-auto px-4 space-y-12 my-8">
         <section>
-          <Tabs defaultValue="trending">
-            <TabsList className="grid w-full grid-cols-2 md:w-1/3">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <TabsList className="grid w-full grid-cols-3 md:w-1/2">
+              <TabsTrigger value="upcoming">Upcoming Shows</TabsTrigger>
               <TabsTrigger value="trending">Trending Now</TabsTrigger>
               <TabsTrigger value="following">From Following</TabsTrigger>
             </TabsList>
+            <TabsContent value="upcoming">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+                {upcomingEvents.map((event) => (
+                  <EventCard key={event.id} event={event} />
+                ))}
+              </div>
+            </TabsContent>
             <TabsContent value="trending">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 pt-4">
                 {trendingVideos.map((video) => (
@@ -47,17 +60,6 @@ export default function Home() {
               </div>
             </TabsContent>
           </Tabs>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-bold font-headline mb-6">
-            Upcoming Shows
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {upcomingEvents.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
-          </div>
         </section>
       </div>
     </div>
