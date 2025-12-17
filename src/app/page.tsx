@@ -25,45 +25,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-8 md:gap-12">
-      <section className="w-full">
-        <Carousel
-          className="w-full"
-          opts={{ loop: true }}
-          data-testid="hero-carousel"
-        >
-          <CarouselContent>
-            {heroImages.map((image, index) => (
-              <CarouselItem key={index}>
-                <div className="relative h-[40vh] md:h-[60vh] w-full">
-                  <Image
-                    src={image.imageUrl}
-                    alt={image.description}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={image.imageHint}
-                    priority={index === 0}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                  <div className="absolute bottom-0 left-0 p-8 md:p-12 text-white">
-                    <h1 className="text-3xl md:text-5xl font-bold font-headline mb-2 drop-shadow-lg">
-                      Discover Your Next Event
-                    </h1>
-                    <p className="text-lg md:text-xl max-w-2xl drop-shadow-md">
-                      From concerts to theater, find and book tickets to the best shows.
-                    </p>
-                  </div>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <div className="hidden md:block">
-            <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2" />
-            <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2" />
-          </div>
-        </Carousel>
-      </section>
-
-      <div className="container mx-auto px-4 space-y-12 mb-8">
+      <div className="container mx-auto px-4 space-y-12 my-8">
         <section>
           <h2 className="text-2xl font-bold font-headline mb-6">
             Upcoming Shows
