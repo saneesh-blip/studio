@@ -1,3 +1,84 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-carousel-1",
+      "imageUrl": "https://images.unsplash.com/photo-1670028514318-0ac718c0590d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb25jZXJ0JTIwc3RhZ2V8ZW58MHx8fHwxNzY1ODcwNzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "concert stage"
+    },
+    {
+      "id": "hero-carousel-2",
+      "imageUrl": "https://images.unsplash.com/photo-1762271459173-6514344d5b08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0aGVhdGVyJTIwcGxheXxlbnwwfHx8fDE3NjU5MTE2Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "theater play"
+    },
+    {
+      "id": "hero-carousel-3",
+      "imageUrl": "https://images.unsplash.com/photo-1608154119029-53f3c6ad12e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzcG9ydHMlMjBzdGFkaXVtfGVufDB8fHx8MTc2NTk1MjM1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports stadium"
+    },
+    {
+      "id": "event-poster-1",
+      "imageUrl": "https://images.unsplash.com/photo-1506157786151-b8491531f063?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGZlc3RpdmFsfGVufDB8fHx8MTc2NTg0MjQzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music festival"
+    },
+    {
+      "id": "event-poster-2",
+      "imageUrl": "https://picsum.photos/seed/202/400/600",
+      "imageHint": "movie premiere"
+    },
+    {
+      "id": "event-poster-3",
+      "imageUrl": "https://images.unsplash.com/photo-1517008655149-73e6fa31504f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmb290YmFsbCUyMGdhbWV8ZW58MHx8fHwxNzY1OTUyMzUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "football game"
+    },
+    {
+      "id": "event-poster-4",
+      "imageUrl": "https://images.unsplash.com/photo-1605999081451-4436bf1d0d88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcnQlMjBleGhpYml0aW9ufGVufDB8fHx8MTc2NTk1MjM1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "art exhibition"
+    },
+    {
+      "id": "video-thumb-1",
+      "imageUrl": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGl2ZSUyMGNvbmNlcnR8ZW58MHx8fHwxNzY1ODc5NjQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "live concert"
+    },
+    {
+      "id": "video-thumb-2",
+      "imageUrl": "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjcm93ZCUyMGNoZWVyaW5nfGVufDB8fHx8MTc2NTkwODM0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crowd cheering"
+    },
+    {
+      "id": "video-thumb-3",
+      "imageUrl": "https://images.unsplash.com/photo-1651041577175-e75c2da20682?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxiZWhpbmQlMjBzY2VuZXN8ZW58MHx8fHwxNzY1OTQxMzg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "behind scenes"
+    },
+    {
+      "id": "video-thumb-4",
+      "imageUrl": "https://images.unsplash.com/photo-1733848990011-ed0461abb3e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aW50ZXJ2aWV3JTIwYXJ0aXN0fGVufDB8fHx8MTc2NTk1MjM1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "interview artist"
+    },
+    {
+      "id": "video-thumb-5",
+      "imageUrl": "https://images.unsplash.com/photo-1619973226698-b77a5b5dd14b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3RhZ2UlMjBsaWdodHN8ZW58MHx8fHwxNzY1OTA1MDkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stage lights"
+    },
+    {
+      "id": "video-thumb-6",
+      "imageUrl": "https://images.unsplash.com/photo-1649079829723-0d6c36c2681f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiYWNrc3RhZ2UlMjBwYXNzfGVufDB8fHx8MTc2NTk1MjM1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "backstage pass"
+    },
+    {
+      "id": "video-thumb-7",
+      "imageUrl": "https://images.unsplash.com/photo-1705703479966-87b2dd277216?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c291bmQlMjBjaGVja3xlbnwwfHx8fDE3NjU5NTIzNTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sound check"
+    },
+    {
+      "id": "video-thumb-8",
+      "imageUrl": "https://picsum.photos/seed/308/300/400",
+      "imageHint": "fan reaction"
+    },
+    {
+      "id": "map-placeholder",
+      "imageUrl": "https://images.unsplash.com/photo-1603466183710-70b84997a93f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2NTkwNTU3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map"
+    }
+  ]
 }
