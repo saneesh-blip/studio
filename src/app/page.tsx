@@ -63,7 +63,7 @@ export default function Home() {
         </Carousel>
       </section>
 
-      <div className="container mx-auto px-4 space-y-12">
+      <div className="container mx-auto px-4 space-y-12 mb-8">
         <section>
           <h2 className="text-2xl font-bold font-headline mb-6">
             Upcoming Shows
@@ -73,15 +73,6 @@ export default function Home() {
               <EventCard key={event.id} event={event} />
             ))}
           </div>
-        </section>
-
-        <section>
-          <Button asChild size="lg" className="w-full py-8 text-lg bg-accent hover:bg-accent/90 text-accent-foreground">
-            <Link href="/discover">
-              <Compass className="mr-4 h-8 w-8" />
-              Discover Events Near Me
-            </Link>
-          </Button>
         </section>
 
         <section>

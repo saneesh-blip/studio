@@ -29,7 +29,7 @@ export default function Header() {
           </div>
           <nav className="hidden md:flex items-center space-x-2">
             <Button variant="ghost" asChild>
-              <Link href="/discover">Explore</Link>
+              <Link href="/discover">Explore Near Me</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link href="/organizer">For Organizers</Link>
