@@ -1,20 +1,13 @@
 "use client";
 
 import React from 'react';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from '@/components/ui/carousel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { EventCard } from '@/components/event-card';
 import { VideoCard } from '@/components/video-card';
 import { events, videos } from '@/lib/data';
 
 export default function Home() {
-  const upcomingEvents = events.slice(0, 4);
+  const upcomingEvents = events;
   const trendingVideos = videos.filter((v) => v.isTrending);
   const followingVideos = videos.filter((v) => v.isFromFollowing);
 
@@ -29,81 +22,24 @@ export default function Home() {
               <TabsTrigger value="following">From Following</TabsTrigger>
             </TabsList>
             <TabsContent value="upcoming">
-              <div className="pt-4 relative">
-                <Carousel
-                  opts={{
-                    align: 'start',
-                    loop: true,
-                  }}
-                  className="w-full"
-                >
-                  <CarouselContent>
-                    {upcomingEvents.map((event) => (
-                      <CarouselItem
-                        key={event.id}
-                        className="basis-full sm:basis-1/2 lg:basis-1/4"
-                      >
-                        <div className="p-1">
-                          <EventCard event={event} />
-                        </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
-                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
-                </Carousel>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                {upcomingEvents.map((event) => (
+                  <EventCard key={event.id} event={event} />
+                ))}
               </div>
             </TabsContent>
             <TabsContent value="trending">
-              <div className="pt-4 relative">
-                <Carousel
-                  opts={{
-                    align: 'start',
-                    loop: true,
-                  }}
-                  className="w-full"
-                >
-                  <CarouselContent>
-                    {trendingVideos.map((video) => (
-                      <CarouselItem
-                        key={video.id}
-                        className="basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
-                      >
-                        <div className="p-1">
-                          <VideoCard video={video} />
-                        </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
-                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
-                </Carousel>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 pt-4">
+                {trendingVideos.map((video) => (
+                  <VideoCard key={video.id} video={video} />
+                ))}
               </div>
             </TabsContent>
             <TabsContent value="following">
-              <div className="pt-4 relative">
-                <Carousel
-                  opts={{
-                    align: 'start',
-                    loop: true,
-                  }}
-                  className="w-full"
-                >
-                  <CarouselContent>
-                    {followingVideos.map((video) => (
-                      <CarouselItem
-                        key={video.id}
-                        className="basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
-                      >
-                        <div className="p-1">
-                          <VideoCard video={video} />
-                        </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                   <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2" />
-                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2" />
-                </Carousel>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 pt-4">
+                {followingVideos.map((video) => (
+                  <VideoCard key={video.id} video={video} />
+                ))}
               </div>
             </TabsContent>
           </Tabs>
