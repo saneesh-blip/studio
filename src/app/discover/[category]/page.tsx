@@ -13,6 +13,7 @@ type CategoryPageProps = {
   searchParams: {
     date?: string;
     time?: string;
+    distance?: string;
   };
 };
 
@@ -36,6 +37,11 @@ export default function CategoryPage({ params, searchParams }: CategoryPageProps
     filteredEvents = filteredEvents.filter(event => format(event.dateTime, 'HH:mm') === searchParams.time);
   }
 
+  if (searchParams.distance) {
+    filteredEvents = filteredEvents.filter(event => event.distance && event.distance <= Number(searchParams.distance));
+  }
+
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex items-center mb-8">
@@ -47,7 +53,14 @@ export default function CategoryPage({ params, searchParams }: CategoryPageProps
         <h1 className="text-3xl font-bold font-headline ml-4">{categoryInfo.name}</h1>
       </div>
 
-      {searchParams.date && <p className="text-muted-foreground mb-4">Showing events for: {format(new Date(searchParams.date), "MMMM d, yyyy")}{searchParams.time && ` at ${searchParams.time}`}</p>}
+      { (searchParams.date || searchParams.distance) && 
+        <p className="text-muted-foreground mb-4">
+            Showing events
+            {searchParams.distance && ` within ${searchParams.distance}km`}
+            {searchParams.date && ` for: ${format(new Date(searchParams.date), "MMMM d, yyyy")}`}
+            {searchParams.time && ` at ${searchParams.time}`}
+        </p>
+      }
 
       {filteredEvents.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
