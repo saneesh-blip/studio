@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { eventCategories, events } from "@/lib/data";
-import { Drama, Clapperboard, Trophy, Palette, Landmark, Users, MoreHorizontal, Icon } from 'lucide-react';
+import { Drama, Clapperboard, Trophy, Palette, Landmark, Users, MoreHorizontal, Icon, Car, UsersRound } from 'lucide-react';
 import type { Event } from '@/lib/data';
 
 const iconMap: { [key: string]: Icon } = {
@@ -44,11 +44,21 @@ export default function DiscoverPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <header className="mb-8">
-        <h1 className="text-4xl font-bold font-headline">Discover Near Me</h1>
-        <p className="text-muted-foreground mt-2">
-          Find and follow categories to personalize your event feed.
-        </p>
+      <header className="mb-8 flex justify-between items-start">
+        <div>
+            <h1 className="text-4xl font-bold font-headline">Discover Near Me</h1>
+            <p className="text-muted-foreground mt-2">
+              Find and follow categories to personalize your event feed.
+            </p>
+        </div>
+        <div className="flex flex-col space-y-2">
+            <Button>
+                <UsersRound className="mr-2 h-4 w-4" /> Plan together
+            </Button>
+            <Button>
+                <Car className="mr-2 h-4 w-4" /> Go together
+            </Button>
+        </div>
       </header>
 
       <div className="mb-8 p-4 border rounded-lg bg-card">
