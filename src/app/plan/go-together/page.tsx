@@ -20,15 +20,22 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useState } from 'react';
-import { Car, Sparkles, Users } from 'lucide-react';
+import { Car, Sparkles, Users, Image as ImageIcon } from 'lucide-react';
 import { generateEventDescription, GenerateEventDescriptionOutput } from '@/ai/flows/generate-event-description-flow';
+import { generateImage, GenerateImageOutput } from '@/ai/flows/generate-image-flow';
+import Image from 'next/image';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function GoTogetherPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [eventName, setEventName] = useState('');
   const [eventDescription, setEventDescription] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
+  const [isGeneratingDesc, setIsGeneratingDesc] = useState(false);
+  const [isGeneratingImg, setIsGeneratingImg] = useState(false);
+  const [imagePrompt, setImagePrompt] = useState('');
+  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
+
 
   const handleGenerateDescription = async () => {
     if (!eventName) {
@@ -39,7 +46,7 @@ export default function GoTogetherPage() {
       });
       return;
     }
-    setIsGenerating(true);
+    setIsGeneratingDesc(true);
     try {
       const result: GenerateEventDescriptionOutput = await generateEventDescription({
         prompt: eventName,
@@ -53,9 +60,35 @@ export default function GoTogetherPage() {
         description: 'An unexpected error occurred. Please try again.',
       });
     } finally {
-      setIsGenerating(false);
+      setIsGeneratingDesc(false);
     }
   };
+
+  const handleGenerateImage = async () => {
+     if (!imagePrompt) {
+      toast({
+        variant: 'destructive',
+        title: 'Image Prompt Required',
+        description: 'Please enter a description for the image you want to generate.',
+      });
+      return;
+    }
+    setIsGeneratingImg(true);
+    setGeneratedImageUrl(null);
+    try {
+        const result: GenerateImageOutput = await generateImage({ prompt: imagePrompt });
+        setGeneratedImageUrl(result.imageUrl);
+    } catch (error) {
+        console.error(error);
+        toast({
+            variant: 'destructive',
+            title: 'Error Generating Image',
+            description: 'An unexpected error occurred. Please try again.',
+        });
+    } finally {
+        setIsGeneratingImg(false);
+    }
+  }
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -71,6 +104,8 @@ export default function GoTogetherPage() {
       (event.target as HTMLFormElement).reset();
       setEventName('');
       setEventDescription('');
+      setImagePrompt('');
+      setGeneratedImageUrl(null);
     }, 1500);
   };
 
@@ -137,10 +172,10 @@ export default function GoTogetherPage() {
                     size="sm" 
                     className="absolute bottom-2 right-2"
                     onClick={handleGenerateDescription}
-                    disabled={isGenerating}
+                    disabled={isGeneratingDesc}
                 >
-                    <Sparkles className={`mr-2 h-4 w-4 ${isGenerating ? 'animate-spin' : ''}`} />
-                    {isGenerating ? 'Generating...' : 'Generate with AI'}
+                    <Sparkles className={`mr-2 h-4 w-4 ${isGeneratingDesc ? 'animate-spin' : ''}`} />
+                    {isGeneratingDesc ? 'Generating...' : 'Generate with AI'}
                 </Button>
               </div>
 
@@ -190,10 +225,35 @@ export default function GoTogetherPage() {
             
             <fieldset className="grid gap-6 rounded-lg border p-4">
               <legend className="-ml-1 px-1 text-lg font-semibold">Media Uploads</legend>
+              
+               <div className="grid gap-4">
+                <Label>Generate Poster with AI</Label>
+                <div className="flex gap-2">
+                   <Input 
+                      id="image-prompt"
+                      placeholder="e.g., A vibrant music festival at sunset"
+                      value={imagePrompt}
+                      onChange={e => setImagePrompt(e.target.value)}
+                   />
+                   <Button type="button" onClick={handleGenerateImage} disabled={isGeneratingImg}>
+                     <Sparkles className={`mr-2 h-4 w-4 ${isGeneratingImg ? 'animate-spin' : ''}`} />
+                     {isGeneratingImg ? 'Generating...' : 'Generate'}
+                   </Button>
+                </div>
+                {isGeneratingImg && <Skeleton className="aspect-video w-full" />}
+                {generatedImageUrl && (
+                  <div className="relative aspect-video w-full rounded-md overflow-hidden border">
+                    <Image src={generatedImageUrl} alt="Generated event poster" fill className="object-contain" />
+                  </div>
+                )}
+              </div>
+
+              <div className='text-center text-muted-foreground text-sm'>- OR -</div>
+
               <div className="grid md:grid-cols-2 gap-6">
                   <div className="grid gap-2">
-                      <Label htmlFor="poster">Poster Image</Label>
-                      <Input id="poster" type="file" accept="image/*" required />
+                      <Label htmlFor="poster">Upload Poster Image</Label>
+                      <Input id="poster" type="file" accept="image/*" />
                   </div>
                   <div className="grid gap-2">
                       <Label htmlFor="video">Short Video (optional, max 60s)</Label>
