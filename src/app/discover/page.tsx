@@ -57,8 +57,10 @@ export default function DiscoverPage() {
                     <Sparkles className="mr-2 h-4 w-4" /> Plan together
                 </Link>
             </Button>
-            <Button>
-                <Car className="mr-2 h-4 w-4" /> Go together
+            <Button asChild>
+                <Link href="/plan/go-together">
+                  <Car className="mr-2 h-4 w-4" /> Go together
+                </Link>
             </Button>
         </div>
       </header>
