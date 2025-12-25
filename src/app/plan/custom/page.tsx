@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Share2, Wand, MapPin, Calendar, Clock, Map } from 'lucide-react';
+import { Share2, Wand, MapPin, Calendar, Clock, Map, Phone } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -195,6 +195,15 @@ export default function CustomPlanPage() {
                   <Clock className="h-4 w-4" />
                   <span>{plan.openingTime} - {plan.closingTime}</span>
                 </div>
+              )}
+              {plan.organizerPhone && (
+                <a
+                  href={`tel:${plan.organizerPhone}`}
+                  className="flex items-center gap-2 hover:text-primary"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span>{plan.organizerPhone}</span>
+                </a>
               )}
               {plan.googleMapsUrl && plan.locationName && (
                 <Link

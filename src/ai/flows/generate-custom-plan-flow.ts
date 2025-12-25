@@ -22,7 +22,8 @@ const PlanSchema = z.object({
   googleMapsUrl: z.string().url().describe('A Google Maps URL for the primary location of the plan.'),
   suggestedDateTime: z.string().optional().describe('A suggested date and/or time for the plan, if applicable (e.g., "Saturday afternoon", "October 5th, 7 PM").'),
   openingTime: z.string().optional().describe('The opening time of the location (e.g., "9:00 AM").'),
-  closingTime: z.string().optional().describe('The closing time of the location (e.g., "10:00 PM").')
+  closingTime: z.string().optional().describe('The closing time of the location (e.g., "10:00 PM").'),
+  organizerPhone: z.string().optional().describe('The phone number of the organizer, if available.')
 });
 
 const GenerateCustomPlanInputSchema = z.object({
@@ -57,6 +58,7 @@ For each plan, you must provide:
 2. A valid Google Maps URL for that location.
 3. A suggested date or time if it makes sense for the plan.
 4. The opening and closing times for the location if available.
+5. The phone number for the location or organizer, if publicly available.
 
 The user is in: {{{location}}}
 The user wants to do this activity: {{{activity}}}
