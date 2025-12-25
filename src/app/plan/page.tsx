@@ -19,9 +19,11 @@ export default function PlanPage() {
                         Explore AI auto generate plan
                     </Link>
                 </Button>
-                <Button size="lg" className="justify-start">
-                    <Wand className="mr-4 h-5 w-5" />
-                    Plan with AI
+                <Button size="lg" className="justify-start" asChild>
+                    <Link href="/plan/custom">
+                        <Wand className="mr-4 h-5 w-5" />
+                        Plan with AI
+                    </Link>
                 </Button>
                 <Button size="lg" className="justify-start">
                     <CalendarPlus className="mr-4 h-5 w-5" />
