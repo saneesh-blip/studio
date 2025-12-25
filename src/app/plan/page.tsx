@@ -13,9 +13,11 @@ export default function PlanPage() {
         <div className="container mx-auto px-4 py-8">
             <h1 className="text-4xl font-bold font-headline mb-6">whereismyshow.in</h1>
             <div className="flex flex-col space-y-4 mb-8">
-                <Button size="lg" className="justify-start">
-                    <Sparkles className="mr-4 h-5 w-5" />
-                    Explore AI auto generate plan
+                <Button size="lg" className="justify-start" asChild>
+                    <Link href="/plan/generate">
+                        <Sparkles className="mr-4 h-5 w-5" />
+                        Explore AI auto generate plan
+                    </Link>
                 </Button>
                 <Button size="lg" className="justify-start">
                     <Wand className="mr-4 h-5 w-5" />
