@@ -2,7 +2,7 @@
 /**
  * @fileOverview A flow for generating a custom local area plan based on user input.
  *
- * - generateCustomPlan - A function that generates one plan based on a location and activity.
+ * - generateCustomPlan - A function that generates up to 10 plans based on a location and activity.
  * - GenerateCustomPlanInput - The input type for the generateCustomPlan function.
  * - GenerateCustomPlanOutput - The return type for the generateCustomPlan function.
  */
@@ -20,7 +20,9 @@ const PlanSchema = z.object({
   category: z.string().describe('A simple category for the plan (e.g., Food, Sports, Arts, Adventure).'),
   locationName: z.string().describe('The name of the primary location or venue for this plan (e.g., "Downtown Arts District" or "Waterfront Park").'),
   googleMapsUrl: z.string().url().describe('A Google Maps URL for the primary location of the plan.'),
-  suggestedDateTime: z.string().optional().describe('A suggested date and/or time for the plan, if applicable (e.g., "Saturday afternoon", "October 5th, 7 PM").')
+  suggestedDateTime: z.string().optional().describe('A suggested date and/or time for the plan, if applicable (e.g., "Saturday afternoon", "October 5th, 7 PM").'),
+  openingTime: z.string().optional().describe('The opening time of the location (e.g., "9:00 AM").'),
+  closingTime: z.string().optional().describe('The closing time of the location (e.g., "10:00 PM").')
 });
 
 const GenerateCustomPlanInputSchema = z.object({
@@ -34,7 +36,7 @@ const GenerateCustomPlanInputSchema = z.object({
 export type GenerateCustomPlanInput = z.infer<typeof GenerateCustomPlanInputSchema>;
 
 const GenerateCustomPlanOutputSchema = z.object({
-  plan: PlanSchema.optional().describe('The generated plan.'),
+  plans: z.array(PlanSchema).describe('An array of up to 10 generated plans.'),
 });
 export type GenerateCustomPlanOutput = z.infer<typeof GenerateCustomPlanOutputSchema>;
 
@@ -46,19 +48,20 @@ const prompt = ai.definePrompt({
   name: 'generateCustomPlanPrompt',
   input: { schema: GenerateCustomPlanInputSchema },
   output: { schema: GenerateCustomPlanOutputSchema },
-  prompt: `You are an expert local guide. Your task is to generate one creative and detailed plan based on the user's location and desired activity.
+  prompt: `You are an expert local guide. Your task is to generate up to 10 creative and detailed plans based on the user's location and desired activity. Search in the requested location and nearby areas.
 
-The plan should be for a day out and be interesting.
+Each plan should be for a specific point of interest or activity.
 
-For the plan, you must provide:
+For each plan, you must provide:
 1. A specific location name (e.g., "Millennium Park").
 2. A valid Google Maps URL for that location.
-3. A suggested date or time if it makes sense for the plan (e.g., "Saturday evening").
+3. A suggested date or time if it makes sense for the plan.
+4. The opening and closing times for the location if available.
 
 The user is in: {{{location}}}
 The user wants to do this activity: {{{activity}}}
 
-Generate a single plan based on these inputs.`,
+Generate a list of up to 10 plans based on these inputs.`,
 });
 
 const generateCustomPlanFlow = ai.defineFlow(

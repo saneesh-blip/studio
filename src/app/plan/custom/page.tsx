@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Share2, Wand, MapPin, Calendar } from 'lucide-react';
+import { Share2, Wand, MapPin, Calendar, Clock, Map } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -74,6 +74,18 @@ export default function CustomPlanPage() {
       });
     }
   };
+  
+  const generateMultiStopUrl = () => {
+    if (!generation || !generation.plans || generation.plans.length === 0) return '#';
+
+    const baseUrl = 'https://www.google.com/maps/dir/';
+    const locations = generation.plans
+      .map(p => p.locationName)
+      .map(loc => encodeURIComponent(loc))
+      .join('/');
+      
+    return `${baseUrl}${locations}`;
+  };
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -116,79 +128,97 @@ export default function CustomPlanPage() {
                 <Wand
                   className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`}
                 />
-                {isLoading ? 'Generating...' : 'Generate Plan'}
+                {isLoading ? 'Generating...' : (generation ? 'Generate Again' : 'Generate Plan')}
               </Button>
             </div>
           </form>
         </CardContent>
       </Card>
-
-      {isLoading && (
-        <Card>
-          <CardHeader>
-            <Skeleton className="h-6 w-3/4" />
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-          </CardContent>
-        </Card>
-      )}
-
-      {generation?.plan && (
-        <Card className="flex flex-col">
-          <CardHeader>
-            <CardTitle className="flex justify-between items-start">
-              <span className="group-hover:text-primary transition-colors">
-                {generation.plan.title}
-              </span>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() =>
-                  handleShare(generation.plan!.title, generation.plan!.description)
-                }
-              >
-                <Share2 className="h-5 w-5" />
-              </Button>
-            </CardTitle>
-            <CardDescription>{generation.plan.category}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex-grow">
-            <p className="text-muted-foreground">
-              {generation.plan.description}
-            </p>
-          </CardContent>
-          <CardFooter className="flex flex-col items-start gap-3 text-sm text-muted-foreground p-4 pt-0">
-            {generation.plan.suggestedDateTime && (
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                <span>{generation.plan.suggestedDateTime}</span>
-              </div>
-            )}
-            {generation.plan.googleMapsUrl && generation.plan.locationName && (
-              <Link
-                href={generation.plan.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-primary"
-              >
-                <MapPin className="h-4 w-4" />
-                <span>{generation.plan.locationName}</span>
+      
+       {generation && generation.plans.length > 0 && (
+         <div className="mb-8 flex justify-end">
+          <Button asChild>
+              <Link href={generateMultiStopUrl()} target="_blank" rel="noopener noreferrer">
+                  <Map className="mr-2 h-4 w-4" />
+                  Show All on Map
               </Link>
-            )}
-          </CardFooter>
-        </Card>
-      )}
+          </Button>
+         </div>
+       )}
 
-      {!isLoading && generation && !generation.plan && (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {isLoading &&
+          Array.from({ length: 9 }).map((_, i) => (
+            <Card key={i}>
+              <CardHeader>
+                <Skeleton className="h-6 w-3/4" />
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+              </CardContent>
+            </Card>
+          ))}
+
+        {generation?.plans.map((plan, index) => (
+          <Card key={index} className="flex flex-col">
+            <CardHeader>
+              <CardTitle className="flex justify-between items-start">
+                <span className="group-hover:text-primary transition-colors">
+                  {plan.title}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() =>
+                    handleShare(plan.title, plan.description)
+                  }
+                >
+                  <Share2 className="h-5 w-5" />
+                </Button>
+              </CardTitle>
+              <CardDescription>{plan.category}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <p className="text-muted-foreground">{plan.description}</p>
+            </CardContent>
+            <CardFooter className="flex flex-col items-start gap-3 text-sm text-muted-foreground p-4 pt-0">
+               {plan.suggestedDateTime && (
+                <div className="flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />
+                  <span>{plan.suggestedDateTime}</span>
+                </div>
+              )}
+              {(plan.openingTime || plan.closingTime) && (
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4" />
+                  <span>{plan.openingTime} - {plan.closingTime}</span>
+                </div>
+              )}
+              {plan.googleMapsUrl && plan.locationName && (
+                <Link
+                  href={plan.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-primary"
+                >
+                  <MapPin className="h-4 w-4" />
+                  <span>{plan.locationName}</span>
+                </Link>
+              )}
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+
+      {!isLoading && generation && generation.plans.length === 0 && (
         <div className="text-center py-16 col-span-full">
           <h2 className="text-2xl font-semibold mb-2">
-            No Plan Generated
+            No Plans Generated
           </h2>
           <p className="text-muted-foreground">
-            The AI couldn't generate a plan. Please try different inputs.
+            The AI couldn't generate any plans. Please try different inputs.
           </p>
         </div>
       )}
