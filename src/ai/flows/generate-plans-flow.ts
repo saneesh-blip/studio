@@ -18,6 +18,9 @@ const PlanSchema = z.object({
       'A detailed description of the plan, including a mix of activities like visiting spots, eating, attending events, or playing sports.'
     ),
   category: z.string().describe('A simple category for the plan (e.g., Food, Sports, Arts, Adventure).'),
+  locationName: z.string().describe('The name of the primary location or venue for this plan (e.g., "Downtown Arts District" or "Waterfront Park").'),
+  googleMapsUrl: z.string().url().describe('A Google Maps URL for the primary location of the plan.'),
+  suggestedDateTime: z.string().optional().describe('A suggested date and/or time for the plan, if applicable (e.g., "Saturday afternoon", "October 5th, 7 PM").')
 });
 
 const GeneratePlansInputSchema = z.object({
@@ -43,6 +46,11 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert local guide. Your task is to generate up to 10 creative and diverse plans for a day out based on the user's location.
 
 Each plan should include a mix of activities covering spots to visit, food to eat, local events, and sports activities. Make the plans interesting and varied.
+
+For each plan, you must provide:
+1. A specific location name (e.g., "Millennium Park").
+2. A valid Google Maps URL for that location.
+3. A suggested date or time if it makes sense for the plan (e.g., "Saturday evening").
 
 The user is in: {{{location}}}
 

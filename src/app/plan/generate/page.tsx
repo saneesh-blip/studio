@@ -3,10 +3,11 @@
 import * as React from 'react';
 import { generatePlans, type GeneratePlansOutput } from '@/ai/flows/generate-plans-flow';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Share2, RefreshCw, Sparkles } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Share2, RefreshCw, Sparkles, MapPin, Calendar } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 export default function GeneratePlanPage() {
   const [generation, setGeneration] = React.useState<GeneratePlansOutput | null>(null);
@@ -96,6 +97,20 @@ export default function GeneratePlanPage() {
               <CardContent className="flex-grow">
                 <p className="text-muted-foreground">{plan.description}</p>
               </CardContent>
+              <CardFooter className="flex flex-col items-start gap-3 text-sm text-muted-foreground p-4 pt-0">
+                {plan.suggestedDateTime && (
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4" />
+                    <span>{plan.suggestedDateTime}</span>
+                  </div>
+                )}
+                {plan.googleMapsUrl && plan.locationName && (
+                   <Link href={plan.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary">
+                    <MapPin className="h-4 w-4" />
+                    <span>{plan.locationName}</span>
+                   </Link>
+                )}
+              </CardFooter>
             </Card>
           ))
         )}
