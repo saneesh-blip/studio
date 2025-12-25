@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { eventCategories, events } from "@/lib/data";
-import { Drama, Clapperboard, Trophy, Palette, Landmark, Users, MoreHorizontal, Icon, Car, UsersRound } from 'lucide-react';
+import { Drama, Clapperboard, Trophy, Palette, Landmark, Users, MoreHorizontal, Icon, Car, Sparkles, Wand, CalendarPlus } from 'lucide-react';
 import type { Event } from '@/lib/data';
 
 const iconMap: { [key: string]: Icon } = {
@@ -52,8 +52,10 @@ export default function DiscoverPage() {
             </p>
         </div>
         <div className="flex flex-col space-y-2">
-            <Button>
-                <UsersRound className="mr-2 h-4 w-4" /> Plan together
+            <Button asChild>
+                <Link href="/plan">
+                    <Sparkles className="mr-2 h-4 w-4" /> Plan together
+                </Link>
             </Button>
             <Button>
                 <Car className="mr-2 h-4 w-4" /> Go together
