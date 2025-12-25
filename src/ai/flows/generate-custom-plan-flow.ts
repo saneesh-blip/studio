@@ -23,7 +23,7 @@ const PlanSchema = z.object({
   suggestedDateTime: z.string().optional().describe('A suggested date and/or time for the plan, if applicable (e.g., "Saturday afternoon", "October 5th, 7 PM").'),
   openingTime: z.string().optional().describe('The opening time of the location (e.g., "9:00 AM").'),
   closingTime: z.string().optional().describe('The closing time of the location (e.g., "10:00 PM").'),
-  organizerPhone: z.string().optional().describe('The phone number of the organizer, if available.')
+  organizerPhone: z.string().optional().describe('The phone number of the organizer or location, if available.')
 });
 
 const GenerateCustomPlanInputSchema = z.object({
