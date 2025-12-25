@@ -25,9 +25,11 @@ export default function PlanPage() {
                         Plan with AI
                     </Link>
                 </Button>
-                <Button size="lg" className="justify-start">
-                    <CalendarPlus className="mr-4 h-5 w-5" />
-                    Host a Plan
+                <Button size="lg" className="justify-start" asChild>
+                    <Link href="/organizer">
+                        <CalendarPlus className="mr-4 h-5 w-5" />
+                        Host a Plan
+                    </Link>
                 </Button>
             </div>
 
