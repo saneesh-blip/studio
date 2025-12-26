@@ -14,7 +14,7 @@ import {
   CardDescription,
   CardFooter,
 } from '@/components/ui/card';
-import { Share2, RefreshCw, Sparkles, MapPin, Calendar, Clock, Map, Phone } from 'lucide-react';
+import { Share2, RefreshCw, Sparkles, MapPin, Calendar, Clock, Map, Phone, Globe } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -163,6 +163,17 @@ export default function GeneratePlanPage() {
                     >
                       <Phone className="h-4 w-4" />
                       <span>{plan.organizerPhone}</span>
+                    </a>
+                  )}
+                  {plan.websiteUrl && (
+                    <a
+                      href={plan.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 hover:text-primary"
+                    >
+                      <Globe className="h-4 w-4" />
+                      <span>Visit Website</span>
                     </a>
                   )}
                   {plan.googleMapsUrl && plan.locationName && (

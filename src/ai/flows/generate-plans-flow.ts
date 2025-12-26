@@ -20,6 +20,7 @@ const PlanSchema = z.object({
   category: z.string().describe('A simple category for the plan (e.g., Food, Sports, Arts, Adventure).'),
   locationName: z.string().describe('The name of the primary location or venue for this plan (e.g., "Downtown Arts District" or "Waterfront Park").'),
   googleMapsUrl: z.string().url().describe('A Google Maps URL for the primary location of the plan.'),
+  websiteUrl: z.string().url().optional().describe('The official website URL for the location or event, if available.'),
   suggestedDateTime: z.string().optional().describe('A suggested date and/or time for the plan, if applicable (e.g., "Saturday afternoon", "October 5th, 7 PM").'),
   openingTime: z.string().optional().describe('The opening time of the location (e.g., "9:00 AM").'),
   closingTime: z.string().optional().describe('The closing time of the location (e.g., "10:00 PM").'),
@@ -56,6 +57,8 @@ For each plan, you must provide:
 3. A suggested date or time if it makes sense for the plan (e.g., "Saturday evening").
 4. The opening and closing times for the location if available.
 5. The phone number for the location or organizer, if publicly available.
+6. The official website URL for the location or event, if publicly available.
+
 
 The user is in: {{{location}}}
 
